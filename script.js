@@ -208,8 +208,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (numericGpa >= 3.5)      badgeClass = 'grade-A'; // Green (A Range)
         else if (numericGpa >= 2.5) badgeClass = 'grade-B'; // Blue  (B Range)
-        else if (numericGpa >= 1.5) badgeClass = 'grade-C'; // Yellow(C Range)
-        else if (numericGpa >= 0.5) badgeClass = 'grade-D'; // Orange(D Range)
+        else if (numericGpa >= 2.0) badgeClass = 'grade-C'; // Yellow(C Range)
+        // else if (numericGpa >= 0.5) badgeClass = 'grade-D'; // Orange(D Range)
         else                        badgeClass = 'grade-F'; // Red   (F Range)
 
         return `<span class="grade-badge ${badgeClass}">${escapeHtml(gpaVal)}</span>`;
