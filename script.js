@@ -3,7 +3,35 @@ document.addEventListener('DOMContentLoaded', () => {
     const minGpaInput = document.getElementById('minGpa');
     const maxGpaInput = document.getElementById('maxGpa');
     const printBtn = document.getElementById('printBtn');
+    const exportCsvBtn = document.getElementById('exportCsvBtn');
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const highContrastToggle = document.getElementById('highContrastToggle');
     const tbody = document.querySelector('#resultsTable tbody');
+
+    // Theme Mode Toggles (4 combinations: Light, Dark, Light HC, Dark HC)
+    function updateTheme() {
+        document.body.classList.toggle('dark-mode', darkModeToggle.checked);
+        document.body.classList.toggle('high-contrast', highContrastToggle.checked);
+        localStorage.setItem('gpaCalcDarkMode', darkModeToggle.checked);
+        localStorage.setItem('gpaCalcHighContrast', highContrastToggle.checked);
+    }
+
+    // Restore saved theme preferences
+    if (localStorage.getItem('gpaCalcDarkMode') === 'true') {
+        darkModeToggle.checked = true;
+    }
+    if (localStorage.getItem('gpaCalcHighContrast') === 'true') {
+        highContrastToggle.checked = true;
+    }
+    updateTheme();
+
+    darkModeToggle.addEventListener('change', updateTheme);
+    highContrastToggle.addEventListener('change', updateTheme);
+
+    // Export to CSV listener
+    if (exportCsvBtn) {
+        exportCsvBtn.addEventListener('click', exportTableToCsv);
+    }
 
     // Print / Export PDF listener
     if (printBtn) {
@@ -100,6 +128,75 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         applyFilters();
+    }
+
+    /**
+     * Exports currently visible (filtered) table rows to a downloadable CSV file.
+     * Appends "(H)" to grades marked as Honors.
+     */
+    function exportTableToCsv() {
+        const rows = Array.from(tbody.querySelectorAll('tr')).filter(row => row.style.display !== 'none');
+
+        if (rows.length === 0) {
+            alert("No student records available to export.");
+            return;
+        }
+
+        const headers = [
+            "Student ID", "Student Name", "GPA",
+            "Period 0", "Period 1", "Period 2", "Period 3",
+            "Period 4", "Period 5", "Period 6", "Period 7", "Period 8"
+        ];
+
+        const csvLines = [headers.map(escapeCsvCell).join(',')];
+
+        rows.forEach(row => {
+            const cells = row.querySelectorAll('td');
+            const rowValues = [];
+
+            cells.forEach((cell, index) => {
+                // Columns 0 (ID), 1 (Name), 2 (GPA)
+                if (index < 3) {
+                    rowValues.push(escapeCsvCell(cell.textContent.trim()));
+                } else {
+                    // Period columns 0-8
+                    const badge = cell.querySelector('.grade-badge');
+                    if (badge) {
+                        const gradeText = badge.textContent.trim();
+                        const checkbox = cell.querySelector('.honors-checkbox');
+                        const isHonors = checkbox && checkbox.checked;
+                        rowValues.push(escapeCsvCell(isHonors ? `${gradeText} (H)` : gradeText));
+                    } else {
+                        rowValues.push(escapeCsvCell('-'));
+                    }
+                }
+            });
+
+            csvLines.push(rowValues.join(','));
+        });
+
+        const csvContent = csvLines.join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.setAttribute('href', url);
+        link.setAttribute('download', 'student_gpa_report.csv');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    }
+
+    /**
+     * Escapes values for valid RFC 4180 CSV formatting.
+     */
+    function escapeCsvCell(value) {
+        const str = String(value ?? '');
+        if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+            return `"${str.replace(/"/g, '""')}"`;
+        }
+        return str;
     }
 
     /**
@@ -208,8 +305,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (numericGpa >= 3.5)      badgeClass = 'grade-A'; // Green (A Range)
         else if (numericGpa >= 2.5) badgeClass = 'grade-B'; // Blue  (B Range)
-        else if (numericGpa >= 2.0) badgeClass = 'grade-C'; // Yellow(C Range)
-        // else if (numericGpa >= 0.5) badgeClass = 'grade-D'; // Orange(D Range)
+        else if (numericGpa >= 1.5) badgeClass = 'grade-C'; // Yellow(C Range)
+        else if (numericGpa >= 0.5) badgeClass = 'grade-D'; // Orange(D Range)
         else                        badgeClass = 'grade-F'; // Red   (F Range)
 
         return `<span class="grade-badge ${badgeClass}">${escapeHtml(gpaVal)}</span>`;
@@ -257,7 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Process direct letter grades (e.g., "A+", "B-", "C")
         const upperLetter = strGrade.toUpperCase();
 
-        if (upperLetter === 'A+' || upperLetter === 'A' || upperLetter === 'S+' || upperLetter === 'S') {
+        if (upperLetter === 'A+' || upperLetter === 'A') {
             return { letter: upperLetter, gpa: 4.0 };
         }
 
