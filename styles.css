@@ -1,24 +1,233 @@
+/* =========================================
+   Theme Variables (4 Mode Combinations)
+   ========================================= */
+
+/* 1. Default: Light Mode */
+:root {
+    --bg-page: #f4f7f6;
+    --bg-container: #ffffff;
+    --bg-controls: #eef2f5;
+    --border-controls: #b0bec5;
+    --border-controls-style: dashed;
+    --text-primary: #333333;
+    --text-heading: #2c3e50;
+    --text-muted: #555555;
+    --text-none: #888888;
+    
+    --table-header-bg: #2c3e50;
+    --table-header-text: #ffffff;
+    --table-border: #e0e0e0;
+    --table-stripe: #f8f9fa;
+    --table-hover: #e9ecef;
+
+    --input-bg: #ffffff;
+    --input-border: #b0bec5;
+    --input-focus: #3669eb;
+
+    --btn-primary-bg: #2c3e50;
+    --btn-primary-hover: #1a252f;
+    --btn-primary-text: #ffffff;
+    --btn-secondary-bg: #4a6b82;
+    --btn-secondary-hover: #355063;
+    --btn-secondary-text: #ffffff;
+
+    --badge-A-bg: #22a653;
+    --badge-A-text: #ffffff;
+    --badge-B-bg: #3669eb;
+    --badge-B-text: #ffffff;
+    --badge-C-bg: #cc9125;
+    --badge-C-text: #ffffff;
+    --badge-D-bg: #ea5f27;
+    --badge-D-text: #ffffff;
+    --badge-F-bg: #dc3242;
+    --badge-F-text: #ffffff;
+    --badge-border: transparent;
+
+    --shadow-container: 0 4px 10px rgba(0, 0, 0, 0.08);
+    --container-border: none;
+}
+
+/* 2. Dark Mode */
+body.dark-mode {
+    --bg-page: #121212;
+    --bg-container: #1e1e1e;
+    --bg-controls: #26292e;
+    --border-controls: #444950;
+    --text-primary: #e4e6eb;
+    --text-heading: #f0f2f5;
+    --text-muted: #b0b3b8;
+    --text-none: #777777;
+
+    --table-header-bg: #2c3540;
+    --table-header-text: #f0f2f5;
+    --table-border: #33373d;
+    --table-stripe: #242526;
+    --table-hover: #303338;
+
+    --input-bg: #18191a;
+    --input-border: #4e535a;
+    --input-focus: #5b8def;
+
+    --btn-primary-bg: #3669eb;
+    --btn-primary-hover: #2952ba;
+    --btn-primary-text: #ffffff;
+    --btn-secondary-bg: #3a3f47;
+    --btn-secondary-hover: #4c525c;
+    --btn-secondary-text: #f0f2f5;
+
+    --shadow-container: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* 3. Light + High Contrast Mode */
+body.high-contrast {
+    --bg-page: #ffffff;
+    --bg-container: #ffffff;
+    --bg-controls: #ffffff;
+    --border-controls: #000000;
+    --border-controls-style: solid;
+    --text-primary: #000000;
+    --text-heading: #000000;
+    --text-muted: #000000;
+    --text-none: #000000;
+
+    --table-header-bg: #000000;
+    --table-header-text: #ffffff;
+    --table-border: #000000;
+    --table-stripe: #f2f2f2;
+    --table-hover: #e0e0e0;
+
+    --input-bg: #ffffff;
+    --input-border: #000000;
+    --input-focus: #0000ff;
+
+    --btn-primary-bg: #000000;
+    --btn-primary-hover: #333333;
+    --btn-primary-text: #ffffff;
+    --btn-secondary-bg: #ffffff;
+    --btn-secondary-hover: #e6e6e6;
+    --btn-secondary-text: #000000;
+
+    /* High contrast light badges: ultra-dark saturated colors with crisp white text */
+    --badge-A-bg: #005a1c;
+    --badge-A-text: #ffffff;
+    --badge-B-bg: #002b80;
+    --badge-B-text: #ffffff;
+    --badge-C-bg: #664400;
+    --badge-C-text: #ffffff;
+    --badge-D-bg: #7a2600;
+    --badge-D-text: #ffffff;
+    --badge-F-bg: #8a000e;
+    --badge-F-text: #ffffff;
+    --badge-border: #000000;
+
+    --shadow-container: none;
+    --container-border: 2px solid #000000;
+}
+
+/* 4. Dark + High Contrast Mode */
+body.dark-mode.high-contrast {
+    --bg-page: #000000;
+    --bg-container: #000000;
+    --bg-controls: #000000;
+    --border-controls: #ffffff;
+    --border-controls-style: solid;
+    --text-primary: #ffffff;
+    --text-heading: #ffffff;
+    --text-muted: #ffffff;
+    --text-none: #ffffff;
+
+    --table-header-bg: #000000;
+    --table-header-text: #ffff00;
+    --table-border: #ffffff;
+    --table-stripe: #141414;
+    --table-hover: #262626;
+
+    --input-bg: #000000;
+    --input-border: #ffffff;
+    --input-focus: #ffff00;
+
+    --btn-primary-bg: #ffff00;
+    --btn-primary-hover: #e6e600;
+    --btn-primary-text: #000000;
+    --btn-secondary-bg: #000000;
+    --btn-secondary-hover: #222222;
+    --btn-secondary-text: #ffffff;
+
+    /* High contrast dark badges: bright luminous colors with pure black text */
+    --badge-A-bg: #00ff55;
+    --badge-A-text: #000000;
+    --badge-B-bg: #4da6ff;
+    --badge-B-text: #000000;
+    --badge-C-bg: #ffea00;
+    --badge-C-text: #000000;
+    --badge-D-bg: #ff8c1a;
+    --badge-D-text: #000000;
+    --badge-F-bg: #ff4d4d;
+    --badge-F-text: #000000;
+    --badge-border: #ffffff;
+
+    --shadow-container: none;
+    --container-border: 2px solid #ffffff;
+}
+
+/* =========================================
+   Base Layout & Components
+   ========================================= */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f4f7f6;
-    color: #333;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
     margin: 0;
     padding: 20px;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .container {
     max-width: 1300px;
     margin: 0 auto;
-    background: #ffffff;
+    background: var(--bg-container);
     padding: 25px;
     border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow-container);
+    border: var(--container-border);
 }
 
-h1 {
-    text-align: center;
-    color: #2c3e50;
-    margin-top: 0;
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.page-header h1 {
+    color: var(--text-heading);
+    margin: 0;
+}
+
+.theme-controls {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.toggle-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-heading);
+    cursor: pointer;
+    user-select: none;
+}
+
+.toggle-control input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--btn-primary-bg);
 }
 
 /* Controls Header Container */
@@ -28,16 +237,21 @@ h1 {
     gap: 20px;
     justify-content: space-between;
     align-items: center;
-    background-color: #eef2f5;
-    border: 2px dashed #b0bec5;
+    background-color: var(--bg-controls);
+    border: 2px var(--border-controls-style) var(--border-controls);
     border-radius: 6px;
     padding: 20px;
-    margin: 20px 0 30px 0;
+    margin: 15px 0 30px 0;
 }
 
 .upload-section label {
     font-weight: 600;
     margin-right: 10px;
+    color: var(--text-heading);
+}
+
+.upload-section input[type="file"] {
+    color: var(--text-primary);
 }
 
 /* Filter Controls */
@@ -57,13 +271,15 @@ h1 {
 .filter-group label {
     font-weight: 600;
     font-size: 0.9rem;
-    color: #2c3e50;
+    color: var(--text-heading);
 }
 
 .filter-group input {
     width: 85px;
     padding: 6px 10px;
-    border: 1px solid #b0bec5;
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--input-border);
     border-radius: 4px;
     font-size: 0.9rem;
     outline: none;
@@ -71,26 +287,46 @@ h1 {
 }
 
 .filter-group input:focus {
-    border-color: #3669eb;
+    border-color: var(--input-focus);
 }
 
-/* Print Button */
-.print-btn {
-    background-color: #2c3e50;
-    color: #ffffff;
-    border: none;
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
     padding: 8px 16px;
     border-radius: 4px;
     font-weight: 600;
     font-size: 0.9rem;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s, color 0.2s;
 }
 
-.print-btn:hover {
-    background-color: #1a252f;
+.primary-btn {
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border: 1px solid var(--btn-primary-bg);
 }
 
+.primary-btn:hover {
+    background-color: var(--btn-primary-hover);
+}
+
+.secondary-btn {
+    background-color: var(--btn-secondary-bg);
+    color: var(--btn-secondary-text);
+    border: 1px solid var(--border-controls);
+}
+
+.secondary-btn:hover {
+    background-color: var(--btn-secondary-hover);
+}
+
+/* Table */
 .table-container {
     overflow-x: auto;
 }
@@ -104,24 +340,24 @@ table {
 
 th, td {
     padding: 10px 12px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--table-border);
     text-align: center;
     vertical-align: middle;
 }
 
 th {
-    background-color: #2c3e50;
-    color: #ffffff;
+    background-color: var(--table-header-bg);
+    color: var(--table-header-text);
     font-weight: 600;
     white-space: nowrap;
 }
 
 tr:nth-child(even) {
-    background-color: #f8f9fa;
+    background-color: var(--table-stripe);
 }
 
 tr:hover {
-    background-color: #e9ecef;
+    background-color: var(--table-hover);
 }
 
 /* Grade Cell Container & Honors Checkbox */
@@ -136,7 +372,7 @@ tr:hover {
 .honors-label {
     font-size: 0.72rem;
     font-weight: 600;
-    color: #555;
+    color: var(--text-muted);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -149,7 +385,7 @@ tr:hover {
     cursor: pointer;
     width: 13px;
     height: 13px;
-    accent-color: #2c3e50;
+    accent-color: var(--btn-primary-bg);
 }
 
 /* Badge Styles for Grades & GPA */
@@ -159,49 +395,58 @@ tr:hover {
     border-radius: 8px;
     font-weight: 700;
     font-size: 0.88rem;
-    color: #ffffff;
     text-align: center;
     min-width: 52px;
     box-sizing: border-box;
+    border: 1px solid var(--badge-border);
 }
 
 .grade-A {
-    background-color: #22a653; /* Green */
+    background-color: var(--badge-A-bg);
+    color: var(--badge-A-text);
 }
 
 .grade-B {
-    background-color: #3669eb; /* Blue */
+    background-color: var(--badge-B-bg);
+    color: var(--badge-B-text);
 }
 
 .grade-C {
-    background-color: #cc9125; /* Yellow/Gold */
+    background-color: var(--badge-C-bg);
+    color: var(--badge-C-text);
 }
 
 .grade-D {
-    background-color: #ea5f27; /* Orange */
+    background-color: var(--badge-D-bg);
+    color: var(--badge-D-text);
 }
 
 .grade-F {
-    background-color: #dc3242; /* Red */
+    background-color: var(--badge-F-bg);
+    color: var(--badge-F-text);
 }
 
 .grade-none {
-    color: #888888;
+    color: var(--text-none);
+    font-weight: 600;
 }
 
 /* Print Styles for PDF Export */
 @media print {
     body {
-        background-color: #ffffff;
+        background-color: #ffffff !important;
+        color: #000000 !important;
         padding: 0;
     }
 
     .container {
-        box-shadow: none;
+        box-shadow: none !important;
+        border: none !important;
         padding: 0;
         max-width: 100%;
     }
 
+    .theme-controls,
     .controls-container {
         display: none !important;
     }
