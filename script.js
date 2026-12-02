@@ -8,25 +8,49 @@ document.addEventListener('DOMContentLoaded', () => {
     const highContrastToggle = document.getElementById('highContrastToggle');
     const tbody = document.querySelector('#resultsTable tbody');
 
+    // Safe storage helpers (prevents SecurityError on file:// or sandboxed frames)
+    function getSavedPref(key) {
+        try {
+            return localStorage.getItem(key) === 'true';
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function setSavedPref(key, value) {
+        try {
+            localStorage.setItem(key, String(value));
+        } catch (e) {
+            // Ignore storage restriction errors
+        }
+    }
+
     // Theme Mode Toggles (4 combinations: Light, Dark, Light HC, Dark HC)
     function updateTheme() {
-        document.body.classList.toggle('dark-mode', darkModeToggle.checked);
-        document.body.classList.toggle('high-contrast', highContrastToggle.checked);
-        localStorage.setItem('gpaCalcDarkMode', darkModeToggle.checked);
-        localStorage.setItem('gpaCalcHighContrast', highContrastToggle.checked);
+        const isDark = darkModeToggle ? darkModeToggle.checked : false;
+        const isHighContrast = highContrastToggle ? highContrastToggle.checked : false;
+
+        document.documentElement.classList.toggle('dark-mode', isDark);
+        document.body.classList.toggle('dark-mode', isDark);
+
+        document.documentElement.classList.toggle('high-contrast', isHighContrast);
+        document.body.classList.toggle('high-contrast', isHighContrast);
+
+        setSavedPref('gpaCalcDarkMode', isDark);
+        setSavedPref('gpaCalcHighContrast', isHighContrast);
     }
 
-    // Restore saved theme preferences
-    if (localStorage.getItem('gpaCalcDarkMode') === 'true') {
-        darkModeToggle.checked = true;
+    if (darkModeToggle) {
+        darkModeToggle.checked = getSavedPref('gpaCalcDarkMode');
+        darkModeToggle.addEventListener('change', updateTheme);
     }
-    if (localStorage.getItem('gpaCalcHighContrast') === 'true') {
-        highContrastToggle.checked = true;
+
+    if (highContrastToggle) {
+        highContrastToggle.checked = getSavedPref('gpaCalcHighContrast');
+        highContrastToggle.addEventListener('change', updateTheme);
     }
+
     updateTheme();
-
-    darkModeToggle.addEventListener('change', updateTheme);
-    highContrastToggle.addEventListener('change', updateTheme);
 
     // Export to CSV listener
     if (exportCsvBtn) {
@@ -41,36 +65,40 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Filter event listeners
-    minGpaInput.addEventListener('input', applyFilters);
-    maxGpaInput.addEventListener('input', applyFilters);
+    if (minGpaInput) minGpaInput.addEventListener('input', applyFilters);
+    if (maxGpaInput) maxGpaInput.addEventListener('input', applyFilters);
 
     // Dynamic GPA update when an Honors checkbox is toggled
-    tbody.addEventListener('change', (event) => {
-        if (event.target && event.target.classList.contains('honors-checkbox')) {
-            const row = event.target.closest('tr');
-            if (row) {
-                updateRowGpa(row);
-                applyFilters(); // Re-evaluate filter visibility when GPA changes
-            }
-        }
-    });
-
-    jsonUpload.addEventListener('change', function(event) {
-        const file = event.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const data = JSON.parse(e.target.result);
-                    processData(data);
-                } catch (error) {
-                    alert("Error parsing JSON file. Please ensure it is correctly formatted.");
-                    console.error("JSON Error:", error);
+    if (tbody) {
+        tbody.addEventListener('change', (event) => {
+            if (event.target && event.target.classList.contains('honors-checkbox')) {
+                const row = event.target.closest('tr');
+                if (row) {
+                    updateRowGpa(row);
+                    applyFilters();
                 }
-            };
-            reader.readAsText(file);
-        }
-    });
+            }
+        });
+    }
+
+    if (jsonUpload) {
+        jsonUpload.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        processData(data);
+                    } catch (error) {
+                        alert("Error parsing JSON file. Please ensure it is correctly formatted.");
+                        console.error("JSON Error:", error);
+                    }
+                };
+                reader.readAsText(file);
+            }
+        });
+    }
 
     function processData(data) {
         tbody.innerHTML = '';
@@ -86,13 +114,11 @@ document.addEventListener('DOMContentLoaded', () => {
             let classCount = 0;
             const periodGrades = {};
 
-            // Safely iterate periods 0 through 8
             for (let p = 0; p <= 8; p++) {
-                periodGrades[p] = '<span class="grade-none">-</span>'; // Default display when omitted
+                periodGrades[p] = '<span class="grade-none">-</span>';
 
                 const periodObj = periods[p];
 
-                // Only include in GPA if period exists and contains a non-empty grade field
                 if (periodObj && periodObj.grade !== undefined && periodObj.grade !== null && String(periodObj.grade).trim() !== '') {
                     const parsedGrade = parseGrade(periodObj.grade);
                     if (parsedGrade) {
@@ -103,13 +129,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            // Calculate initial overall GPA
             const rawGpa = classCount > 0 ? (totalGpaPoints / classCount).toFixed(2) : 'N/A';
             const formattedGpa = formatGpaBadge(rawGpa);
 
-            // Insert student row into the table
             const tr = document.createElement('tr');
-            tr.dataset.gpa = rawGpa; // Store raw GPA value on row for filtering
+            tr.dataset.gpa = rawGpa;
             tr.innerHTML = `
                 <td>${escapeHtml(studentId)}</td>
                 <td>${escapeHtml(name)}</td>
@@ -138,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const rows = Array.from(tbody.querySelectorAll('tr')).filter(row => row.style.display !== 'none');
 
         if (rows.length === 0) {
-            alert("No student records available to export.");
+            alert("No student records available to export. Please upload a JSON file or adjust your filters.");
             return;
         }
 
@@ -155,11 +179,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const rowValues = [];
 
             cells.forEach((cell, index) => {
-                // Columns 0 (ID), 1 (Name), 2 (GPA)
                 if (index < 3) {
                     rowValues.push(escapeCsvCell(cell.textContent.trim()));
                 } else {
-                    // Period columns 0-8
                     const badge = cell.querySelector('.grade-badge');
                     if (badge) {
                         const gradeText = badge.textContent.trim();
@@ -175,33 +197,31 @@ document.addEventListener('DOMContentLoaded', () => {
             csvLines.push(rowValues.join(','));
         });
 
-        const csvContent = csvLines.join('\n');
+        const csvContent = csvLines.join('\r\n');
         const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
 
         const link = document.createElement('a');
-        link.setAttribute('href', url);
-        link.setAttribute('download', 'student_gpa_report.csv');
+        link.href = url;
+        link.download = 'student_gpa_report.csv';
+        link.style.display = 'none';
         document.body.appendChild(link);
         link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
+
+        setTimeout(() => {
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }, 1000);
     }
 
-    /**
-     * Escapes values for valid RFC 4180 CSV formatting.
-     */
     function escapeCsvCell(value) {
         const str = String(value ?? '');
-        if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+        if (str.includes(',') || str.includes('"') || str.includes('\n') || str.includes('\r')) {
             return `"${str.replace(/"/g, '""')}"`;
         }
         return str;
     }
 
-    /**
-     * Filters student rows based on minimum and maximum GPA thresholds.
-     */
     function applyFilters() {
         const minVal = parseFloat(minGpaInput.value);
         const maxVal = parseFloat(maxGpaInput.value);
@@ -213,7 +233,6 @@ document.addEventListener('DOMContentLoaded', () => {
         rows.forEach(row => {
             const rawGpaAttr = row.dataset.gpa;
 
-            // Handle non-numeric or missing GPA
             if (!rawGpaAttr || rawGpaAttr === 'N/A') {
                 row.style.display = (hasMin || hasMax) ? 'none' : '';
                 return;
@@ -222,12 +241,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const gpa = parseFloat(rawGpaAttr);
             let visible = true;
 
-            // Check if GPA is at least minVal
             if (hasMin && gpa < minVal) {
                 visible = false;
             }
 
-            // Check if GPA is lower than maxVal
             if (hasMax && gpa >= maxVal) {
                 visible = false;
             }
@@ -236,9 +253,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /**
-     * Recalculates GPA for a given student row based on base points and honors selections.
-     */
     function updateRowGpa(row) {
         const checkboxes = row.querySelectorAll('.honors-checkbox');
         let totalGpaPoints = 0;
@@ -259,9 +273,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    /**
-     * Formats a letter grade badge wrapped with an Honors checkbox.
-     */
     function formatGradeBadgeWithHonors(letter, baseGpa) {
         if (!letter || letter === '-') {
             return '<span class="grade-none">-</span>';
@@ -288,9 +299,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    /**
-     * Formats a GPA numerical value as a colored badge span based on its grade band.
-     */
     function formatGpaBadge(gpaVal) {
         if (gpaVal === 'N/A' || gpaVal === null || gpaVal === undefined) {
             return '<span class="grade-none">N/A</span>';
@@ -303,29 +311,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let badgeClass = 'grade-F';
 
-        if (numericGpa >= 3.5)      badgeClass = 'grade-A'; // Green (A Range)
-        else if (numericGpa >= 2.5) badgeClass = 'grade-B'; // Blue  (B Range)
-        else if (numericGpa >= 1.5) badgeClass = 'grade-C'; // Yellow(C Range)
-        else if (numericGpa >= 0.5) badgeClass = 'grade-D'; // Orange(D Range)
-        else                        badgeClass = 'grade-F'; // Red   (F Range)
+        if (numericGpa >= 3.5)      badgeClass = 'grade-A';
+        else if (numericGpa >= 2.5) badgeClass = 'grade-B';
+        else if (numericGpa >= 1.5) badgeClass = 'grade-C';
+        else if (numericGpa >= 0.5) badgeClass = 'grade-D';
+        else                        badgeClass = 'grade-F';
 
         return `<span class="grade-badge ${badgeClass}">${escapeHtml(gpaVal)}</span>`;
     }
 
-    /**
-     * Converts raw grade string (letter, percentage, or custom format like "B | Silver")
-     * to clean letter grade and GPA points.
-     */
     function parseGrade(rawGrade) {
         let strGrade = String(rawGrade).trim();
         if (!strGrade) return null;
 
-        // Strip custom suffixes or descriptions separated by "|" (e.g., "B | Silver" -> "B")
         if (strGrade.includes('|')) {
             strGrade = strGrade.split('|')[0].trim();
         }
 
-        // Check if grade is a percentage (e.g., "95%", "87.5%")
         const isPercentage = strGrade.includes('%') || !isNaN(parseFloat(strGrade));
 
         if (isPercentage) {
@@ -351,7 +353,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return { letter, gpa };
         }
 
-        // Process direct letter grades (e.g., "A+", "B-", "C")
         const upperLetter = strGrade.toUpperCase();
 
         if (upperLetter === 'A+' || upperLetter === 'A') {
