@@ -48,6 +48,7 @@
 }
 
 /* 2. Dark Mode */
+html.dark-mode,
 body.dark-mode {
     --bg-page: #121212;
     --bg-container: #1e1e1e;
@@ -79,6 +80,7 @@ body.dark-mode {
 }
 
 /* 3. Light + High Contrast Mode */
+html.high-contrast,
 body.high-contrast {
     --bg-page: #ffffff;
     --bg-container: #ffffff;
@@ -107,7 +109,6 @@ body.high-contrast {
     --btn-secondary-hover: #e6e6e6;
     --btn-secondary-text: #000000;
 
-    /* High contrast light badges: ultra-dark saturated colors with crisp white text */
     --badge-A-bg: #005a1c;
     --badge-A-text: #ffffff;
     --badge-B-bg: #002b80;
@@ -125,6 +126,7 @@ body.high-contrast {
 }
 
 /* 4. Dark + High Contrast Mode */
+html.dark-mode.high-contrast,
 body.dark-mode.high-contrast {
     --bg-page: #000000;
     --bg-container: #000000;
@@ -153,7 +155,6 @@ body.dark-mode.high-contrast {
     --btn-secondary-hover: #222222;
     --btn-secondary-text: #ffffff;
 
-    /* High contrast dark badges: bright luminous colors with pure black text */
     --badge-A-bg: #00ff55;
     --badge-A-text: #000000;
     --badge-B-bg: #4da6ff;
@@ -433,6 +434,7 @@ tr:hover {
 
 /* Print Styles for PDF Export */
 @media print {
+    html,
     body {
         background-color: #ffffff !important;
         color: #000000 !important;
@@ -455,7 +457,6 @@ tr:hover {
         font-size: 0.85rem;
     }
 
-    /* Maintain grade badge color formatting in PDF export */
     * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
