@@ -8,7 +8,19 @@
 </head>
 <body>
     <div class="container">
-        <h1>Student GPA Calculator</h1>
+        <header class="page-header">
+            <h1>Student GPA Calculator</h1>
+            <div class="theme-controls">
+                <label class="toggle-control">
+                    <input type="checkbox" id="darkModeToggle">
+                    <span>Dark Mode</span>
+                </label>
+                <label class="toggle-control">
+                    <input type="checkbox" id="highContrastToggle">
+                    <span>High Contrast</span>
+                </label>
+            </div>
+        </header>
         
         <div class="controls-container">
             <div class="upload-section">
@@ -27,7 +39,10 @@
                 </div>
             </div>
 
-            <button id="printBtn" class="print-btn">Print / Export PDF</button>
+            <div class="action-buttons">
+                <button id="exportCsvBtn" class="action-btn secondary-btn">Export to CSV</button>
+                <button id="printBtn" class="action-btn primary-btn">Print / Export PDF</button>
+            </div>
         </div>
 
         <div class="table-container">
