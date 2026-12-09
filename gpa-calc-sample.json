@@ -1,0 +1,249 @@
+{
+  "100101": {
+    "name": "Maya Lin",
+    "periods": {
+      "0": {
+        "grade": "A+",
+        "teacherName": "Mr. Alvarez",
+        "teacherEmail": "jalvarez@school.edu",
+        "hasClass": true,
+        "courseName": "Jazz Band",
+        "courseDesc": "Zero Period Instrumental Ensemble",
+        "section": "01",
+        "room": "M-102",
+        "canvasSectionID": "CVS-9010"
+      },
+      "1": {
+        "grade": "96.4%",
+        "teacherName": "Dr. Patel",
+        "teacherEmail": "spatel@school.edu",
+        "hasClass": true,
+        "courseName": "AP Calculus BC",
+        "courseDesc": "Advanced Placement Calculus",
+        "section": "03",
+        "room": "B-204",
+        "canvasSectionID": "CVS-9011"
+      },
+      "2": {
+        "grade": "A- | Gold",
+        "teacherName": "Ms. O'Connor",
+        "teacherEmail": "koconnor@school.edu",
+        "hasClass": true,
+        "courseName": "AP English Literature",
+        "courseDesc": "Senior Literature & Composition",
+        "section": "02",
+        "room": "A-110",
+        "canvasSectionID": "CVS-9012"
+      },
+      "4": {
+        "grade": "B+",
+        "teacherName": "Mr. Chen",
+        "teacherEmail": "dchen@school.edu",
+        "hasClass": true,
+        "courseName": "Physics",
+        "courseDesc": "College Prep Physics",
+        "section": "05",
+        "room": "S-301",
+        "canvasSectionID": "CVS-9014"
+      },
+      "6": {
+        "teacherName": "Mrs. Vance",
+        "teacherEmail": "lvance@school.edu",
+        "hasClass": true,
+        "courseName": "Office TA",
+        "courseDesc": "Administrative Teaching Assistant (Ungraded)",
+        "section": "01",
+        "room": "MAIN",
+        "canvasSectionID": "CVS-9016"
+      }
+    },
+    "wrongSite": false
+  },
+  "100102": {
+    "name": "Jordan Davis",
+    "periods": {
+      "1": {
+        "grade": "B | Silver",
+        "teacherName": "Mr. Brooks",
+        "teacherEmail": "tbrooks@school.edu",
+        "hasClass": true,
+        "courseName": "US History",
+        "courseDesc": "Modern American History",
+        "section": "04",
+        "room": "H-105",
+        "canvasSectionID": "CVS-9021"
+      },
+      "2": {
+        "grade": "81.5%",
+        "teacherName": "Mrs. Gomez",
+        "teacherEmail": "rgomez@school.edu",
+        "hasClass": true,
+        "courseName": "Chemistry",
+        "courseDesc": "General Chemistry",
+        "section": "02",
+        "room": "S-202",
+        "canvasSectionID": "CVS-9022"
+      },
+      "3": {
+        "grade": "C+",
+        "teacherName": "Ms. Park",
+        "teacherEmail": "jpark@school.edu",
+        "hasClass": true,
+        "courseName": "Spanish III",
+        "courseDesc": "Intermediate Spanish",
+        "section": "01",
+        "room": "L-108",
+        "canvasSectionID": "CVS-9023"
+      },
+      "5": {
+        "grade": "90.0%",
+        "teacherName": "Coach Miller",
+        "teacherEmail": "bmiller@school.edu",
+        "hasClass": true,
+        "courseName": "Kinesiology",
+        "courseDesc": "Physical Education & Health",
+        "section": "06",
+        "room": "GYM-1",
+        "canvasSectionID": "CVS-9025"
+      },
+      "7": {
+        "grade": "B-",
+        "teacherName": "Mr. Takahashi",
+        "teacherEmail": "ktakahashi@school.edu",
+        "hasClass": true,
+        "courseName": "Digital Media",
+        "courseDesc": "Graphic Design & Video",
+        "section": "02",
+        "room": "T-114",
+        "canvasSectionID": "CVS-9027"
+      }
+    },
+    "wrongSite": false
+  },
+  "100103": {
+    "name": "Liam Vance",
+    "periods": {
+      "2": {
+        "grade": "74.0%",
+        "teacherName": "Ms. Reed",
+        "teacherEmail": "areed@school.edu",
+        "hasClass": true,
+        "courseName": "Algebra II",
+        "courseDesc": "Intermediate Algebra",
+        "section": "07",
+        "room": "B-109",
+        "canvasSectionID": "CVS-9032"
+      },
+      "3": {
+        "grade": "C- | Bronze",
+        "teacherName": "Mr. Bell",
+        "teacherEmail": "nbell@school.edu",
+        "hasClass": true,
+        "courseName": "World Literature",
+        "courseDesc": "Global Fiction & Essays",
+        "section": "03",
+        "room": "A-201",
+        "canvasSectionID": "CVS-9033"
+      },
+      "4": {
+        "grade": "65.5%",
+        "teacherName": "Dr. Foster",
+        "teacherEmail": "mfoster@school.edu",
+        "hasClass": true,
+        "courseName": "Biology",
+        "courseDesc": "Life Sciences",
+        "section": "04",
+        "room": "S-105",
+        "canvasSectionID": "CVS-9034"
+      },
+      "8": {
+        "grade": "D-",
+        "teacherName": "Mrs. Sterling",
+        "teacherEmail": "csterling@school.edu",
+        "hasClass": true,
+        "courseName": "Economics",
+        "courseDesc": "Micro & Macroeconomics",
+        "section": "02",
+        "room": "H-210",
+        "canvasSectionID": "CVS-9038"
+      }
+    },
+    "wrongSite": false
+  },
+  "100104": {
+    "name": "Elena Rostova",
+    "periods": {
+      "1": {
+        "grade": "61.0%",
+        "teacherName": "Mr. Hoffman",
+        "teacherEmail": "phoffman@school.edu",
+        "hasClass": true,
+        "courseName": "Geometry",
+        "courseDesc": "Euclidean Geometry",
+        "section": "05",
+        "room": "B-102",
+        "canvasSectionID": "CVS-9041"
+      },
+      "3": {
+        "grade": "48.5%",
+        "teacherName": "Ms. Ortiz",
+        "teacherEmail": "mortiz@school.edu",
+        "hasClass": true,
+        "courseName": "Earth Science",
+        "courseDesc": "Geology & Meteorology",
+        "section": "01",
+        "room": "S-112",
+        "canvasSectionID": "CVS-9043"
+      },
+      "5": {
+        "grade": "F",
+        "teacherName": "Mr.Grant",
+        "teacherEmail": "egrant@school.edu",
+        "hasClass": true,
+        "courseName": "English 10",
+        "courseDesc": "Sophomore Composition",
+        "section": "06",
+        "room": "A-104",
+        "canvasSectionID": "CVS-9045"
+      },
+      "6": {
+        "grade": "D+",
+        "teacherName": "Mrs. Cho",
+        "teacherEmail": "ycho@school.edu",
+        "hasClass": true,
+        "courseName": "Ceramics",
+        "courseDesc": "Introductory Sculpture",
+        "section": "02",
+        "room": "ART-3",
+        "canvasSectionID": "CVS-9046"
+      }
+    },
+    "wrongSite": false
+  },
+  "100105": {
+    "name": "Noah Sterling",
+    "periods": {
+      "3": {
+        "teacherName": "Mr. Davis",
+        "teacherEmail": "kdavis@school.edu",
+        "hasClass": true,
+        "courseName": "Study Hall",
+        "courseDesc": "Independent Study Period",
+        "section": "01",
+        "room": "LIB-1",
+        "canvasSectionID": "CVS-9053"
+      },
+      "4": {
+        "teacherName": "Ms. Lin",
+        "teacherEmail": "mlin@school.edu",
+        "hasClass": true,
+        "courseName": "Senior Release",
+        "courseDesc": "Off-Campus Release",
+        "section": "01",
+        "room": "N/A",
+        "canvasSectionID": "CVS-9054"
+      }
+    },
+    "wrongSite": true
+  }
+}
